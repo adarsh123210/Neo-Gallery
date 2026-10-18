@@ -1,0 +1,150 @@
+TERMS OF SERVICE
+=================
+
+Last Updated: May 2, 2026
+
+1. ACCEPTANCE OF TERMS
+----------------------
+By accessing or using NEO1 Gallery ("the Platform"), you agree to be bound by these Terms of Service and our Privacy Policy.
+
+2. USER ACCOUNTS
+----------------
+2.1 You must be at least 18 years old to create an account.
+2.2 You are responsible for maintaining the confidentiality of your account credentials.
+2.3 Artists may upload, display, and sell artworks through their profiles.
+2.4 Users may browse, purchase, and collect artworks from featured artists.
+
+3. ARTWORK CONTENT
+------------------
+3.1 Artists retain ownership of their uploaded artworks.
+3.2 By uploading content, you grant NEO1 Gallery a non-exclusive license to display and promote your artwork on the platform.
+3.3 You represent that you have the right to upload and distribute all content you submit.
+3.4 Prohibited content includes but is not limited to: explicit material, hate speech, plagiarism, and copyrighted works without permission.
+
+4. AI-GENERATED ARTWORK
+-----------------------
+4.1 AI-generated artworks created using our AI Studio are the property of the creating user.
+4.2 Users acknowledge that AI-generated content may have similarities to training data.
+4.3 Commercial use of AI-generated artworks is permitted unless restricted by third-party intellectual property.
+
+5. TRANSACTIONS
+---------------
+5.1 All sales are processed securely through our payment system.
+5.2 Platform commission rates for artists are 15% per sale.
+5.3 Refunds are available within 14 days of purchase if the artwork is not as described.
+
+6. USER CONDUCT
+---------------
+6.1 You agree not to:
+    - Spam, harass, or abuse other users
+    - Upload malicious content or code
+    - Attempt to hack or disrupt platform functionality
+    - Violate any applicable laws
+
+7. TERMINATION
+--------------
+7.1 We may terminate accounts that violate these terms.
+7.2 You may delete your account at any time through your profile settings.
+
+8. DISCLAIMER
+-------------
+8.1 The platform is provided "as is" without warranties of any kind.
+8.2 We do not guarantee uninterrupted or error-free service.
+
+9. LIMITATION OF LIABILITY
+--------------------------
+Our liability for any claims arising from your use of the platform is limited to the amount paid by you for services.
+
+10. GOVERNING LAW
+----------------
+These terms are governed by the laws of [Your Jurisdiction].
+
+
+PRIVACY POLICY
+==============
+
+Last Updated: May 2, 2026
+
+1. INFORMATION WE COLLECT
+-------------------------
+1.1 Personal Information:
+    - Name, email address, and password
+    - Profile information (username, bio, profile image)
+    - Payment information (processed securely through third-party providers)
+    - Communication preferences
+
+1.2 Usage Information:
+    - IP address and browser information
+    - Pages visited and time spent on the platform
+    - Artwork views, likes, and collections
+    - Device and operating system information
+
+1.3 Content Information:
+    - Artworks uploaded to your portfolio
+    - Comments and messages
+    - AI-generated artwork prompts and parameters
+
+2. HOW WE USE YOUR INFORMATION
+------------------------------
+2.1 To provide and improve our services
+2.2 To process transactions and send notifications
+2.3 To personalize your experience and content recommendations
+2.4 To communicate with you about updates and promotions
+2.5 To prevent fraud and ensure platform security
+2.6 To comply with legal obligations
+
+3. INFORMATION SHARING
+----------------------
+3.1 We do not sell your personal information to third parties.
+3.2 We may share information with:
+    - Service providers who assist in platform operations (payment processing, hosting, analytics)
+    - Law enforcement when required by law
+    - Other users as needed for platform functionality (artist names on artworks, public profiles)
+
+3.3 Public Information:
+    - Your username, profile picture, and bio are public by default
+    - Artworks in your portfolio are displayed publicly
+    - Comments and artwork interactions may be visible to other users
+
+4. DATA SECURITY
+----------------
+4.1 We implement industry-standard security measures to protect your data.
+4.2 Passwords are hashed and salted for security.
+4.3 Payment information is processed through PCI-compliant third-party providers.
+4.4 While we strive to protect your information, no method of transmission is 100% secure.
+
+5. YOUR RIGHTS
+--------------
+5.1 Access: You may request a copy of your personal data.
+5.2 Correction: You may update your information through your profile settings.
+5.3 Deletion: You may request deletion of your account and associated data.
+5.4 Portability: You may export your data upon request.
+5.5 Objection: You may object to certain data processing activities.
+
+6. COOKIES AND TRACKING
+----------------------
+6.1 We use cookies to improve user experience and analyze platform usage.
+6.2 Essential cookies are required for platform functionality.
+6.3 Analytics cookies help us understand user behavior and improve our service.
+
+7. DATA RETENTION
+-----------------
+7.1 We retain personal information for as long as necessary to provide services.
+7.2 Account data is retained for 30 days after deletion for recovery purposes.
+7.3 Artwork data may be retained longer for legal compliance.
+
+8. INTERNATIONAL TRANSFERS
+--------------------------
+Your information may be transferred to and processed in countries other than your own.
+
+9. CHILDREN'S PRIVACY
+---------------------
+Our platform is not intended for users under 18 years of age.
+
+10. UPDATES TO PRIVACY POLICY
+----------------------------
+We may update this policy. Significant changes will be communicated through the platform or email.
+
+CONTACT
+=======
+For questions about these policies, contact us at: privacy@neo1gallery.com

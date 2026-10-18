@@ -1,0 +1,1810 @@
+NEXUSHUB
+
+PROJECT REPORT
+
+Submitted to the University of Kerala in partial fulfillment of the requirements for the
+award of the degree of Bachelor of Computer Applications (BCA)
+
+By
+            DEVU S (Reg. No: 33223815015)
+
+                                             LAYA NANDANA L (Reg. No: 33223815027)
+
+Under the Guidance of
+
+Prof. Salini S Nair
+Asst. Professor in Computer Applications
+
+
+DEPARTMENT OF COMPUTER APPLICATION
+
+
+SREE NARAYANA COLLEGE OF TECHNOLOGY
+VADAKKEVILA, KOLLAM
+University of Kerala
+Thiruvananthapuram
+2026
+
+
+
+
+SREE NARAYANA COLLEGE OF TECHNOLOGY
+
+VADAKKEVILA, KOLLAM-10
+
+University of Kerala
+
+
+
+
+                                                               Prof. Salini S Nair                  Prof. Salini S Nair
+
+
+              1. 
+
+       
+             2.    
+
+
+
+DECLARATION
+
+We hereby declare that the project report entitled "NeoGallery" is a bonafide record of the project work done by us, under the guidance of Prof. Salini S Nair, Asst. Professor, Department of Computer Application, Sree Narayana College of Technology, in the partial fulfillment of the requirement for the award of degree in BCA (Bachelor of Computer Applications) under the University of Kerala.
+
+We also declare that the project has not been submitted to any other University or Institution for the award of degree, diploma, associate ship, fellowship or other similar title or recognition.
+
+
+
+
+Signature
+
+
+
+DEVU S (33223815015)
+
+LAYA NANDANA L (33223815027)
+
+
+
+
+Countersigned
+
+
+
+
+Head of Department of Computer Application,
+
+Sree Narayana College of Technology,
+
+Vadakkevila, Kollam
+
+
+
+
+
+
+
+ACKNOWLEDGEMENT
+
+The satisfaction that accompanies the successful completion of any task would be incomplete without mentioning about the people who made it possible, whose constant guidance and encouragement has crowned the efforts with success. We would like to thank almighty god all blessings he has bestowed upon us to complete our work.
+
+We take immense pleasure in expressing our heartfelt indepthness to our Principal, Dr. Anitha Sankar C us to conduct and successfully complete this project. With heartful thanks, I would like to take up this opportunity to wish my internal guide Prof. Salini S Nair, Asst. Professor, Sree Narayana College of Technology for the endless support, encouragement and suggestions in various stages of the development of the project. We also wish to extend our sincere and hearty respect and thanks to Prof. Salini S Nair, Head of the Department of Computer Application, Sree Narayana College of Technology.
+
+We wish to extend our sincere and hearty respects and thanks to Prof. Deepa Rajendran, Prof. Renjini J, Prof. Rajaneesh Ravi and Prof. Sruthi Das R, who helped us to make the project a success.
+
+We also would like to sincerely thank our mentor and CEO of White Track Technologies, Vishnu V Nair, for their invaluable guidance and support throughout the development of our project. Their mentorship played a crucial role in turning our ideas into reality.
+
+Last, but not least we would like to thank our parents and friends for the support and help they provided to complete our project.
+
+
+
+With gratitude,
+
+                                                                                     DEVU S
+                                                                           LAYA NANDANA L  
+
+
+
+ABSTRACT
+
+NeoGallery is a comprehensive web-based platform designed for creating, sharing, and discovering AI-generated and artist-uploaded artworks. As digital art continues to evolve with the integration of artificial intelligence, there is an increasing need for dedicated platforms that bridge the gap between traditional artists and AI-assisted creators while providing tools for seamless artwork management and social interaction.
+
+The platform implements a robust Role-Based Access Control (RBAC) system with three distinct user roles: Administrators, Artists, and Viewers. At its core, NeoGallery addresses several critical requirements for modern digital art platforms. For creative expression, it provides an integrated AI Studio that enables users to generate artwork from text prompts using state-of-the-art AI models. For social engagement, it incorporates features for artists to build portfolios, gain followers, receive likes and comments on their work, and interact with a vibrant community of art enthusiasts. For platform management, it includes content moderation tools, artwork approval systems, and comprehensive analytics dashboards.
+
+The frontend of the application is developed using React.js with Vite as the build tool, creating a responsive and modern user interface with Tailwind CSS for styling. It provides smooth navigation, artwork browsing with advanced filtering, and intuitive interactions throughout the platform.
+
+The backend is built using Node.js and Express.js, which handle server-side operations including RESTful API endpoints, authentication with JWT tokens, and communication with the database. MongoDB is used as the database with Mongoose ODM to securely store user profiles, artwork metadata, engagement metrics, and social connections.
+
+
+
+
+
+TABLE OF CONTENTS
+
+Sl.No.    	Topic    	Page No.
+INTRODUCTION                                                                                                     1
+
+ORGANIZATION PROFILE    	                                                                          2  
+
+SYSTEM ANALYSIS    	                                                                                      3 
+
+EXISTING SYSTEM                                                                                           3 
+
+PROPOSED SYSTEM                                                                                         4 
+
+FEASIBILITY ANALYSIS    	                                                                          5   
+
+Technical Feasibility                                                                          6 
+
+Operational Feasibility                                                                     6 
+
+Economic Feasibility                                                                         6 
+
+SYSTEM SPECIFICATION                                                                               7 
+
+Software Specification                                                                       7 
+
+Hardware Specification    	                                                             7 
+
+SOFTWARE REQUIREMENTS                                                                        8 
+
+CSS                                                              	                                    8 
+
+HTML                                                                                                 8 
+
+JavaScript                                                                                          9 
+
+MongoDB                                                                                     10 
+
+Node.js                                                                                         10
+React                                                                                           11 
+
+DATAFLOW DIAGRAM    	                                                                         11 
+
+Dataflow Notations                                                                           12 
+
+STRUCTURE CHART                                                                                     19
+
+MENU TREE                                                                                                     21
+
+SYSTEM FLOWCHART                                                                                 23 
+
+SYSTEM DESIGN                                                                                                 29 
+
+MODULE DESCRIPTION                                                                              30 
+
+INPUT DESIGN                                                                                                31 
+
+Input Objectives                                                                            32 
+
+OUTPUT DESIGN                                                                                           32 
+
+Output Objectives                                                                         33 
+
+DATABASE DESIGN                                                                                      33    
+
+Normalization                                                                                33   
+
+First Normal Form                                                           34   
+
+Second Normal Form                                                       34  
+
+Third Normal Form                                                        35 
+ 
+
+TABLE DESIGN                                                                                              36  
+
+SYSTEM CODING                                                                                               42  
+
+PROGRAM LIST                                                                                            42  
+
+SOURCE CODE                                                                                              42   
+
+SYSTEM TESTING                                                                                              52   
+
+UNIT TESTING                                                                                               53   
+
+INTEGRATION TESTING                                                                              53  
+
+ACCEPTANCE TESTING                                                                               53  
+
+SYSTEM IMPLEMENTATION                                                                            54  
+
+IMPLEMENTATION PLANNING                                                                 55 
+
+TRAINING                                                                                                         55   
+
+SYSTEM MAINTENANCE                                                                                   56  8.1 TYPES OF SYSTEM MAINTANANCE                                                        57   
+
+Corrective Maintenance                                                                            57  
+
+Adaptive Maintenance                                                                  57  
+
+Perfective Maintenance                                                                57   
+
+CONCLUSION                                                                                                        58 
+
+FUTURE ENHANCEMENT                                                                                 59
+
+ APPENDIX A: GANTT CHART                                                                         60
+
+              APPENDIX B: MEETING MINUTES                                                                61   
+
+             APPENDIX C: SCREEN LAYOUTS AND REPORTS                                      63   
+
+            APPENDIX D: TEST CASES                                                                                 66   
+
+ 12.      BIBLIOGRAPHY                                                                                                   67  
+
+
+
+                                                        CHAPTER-1  
+
+INTRODUCTION  
+         
+
+            The rapid growth of digital technology has transformed the way people create, share, and appreciate art. The emergence of artificial intelligence as a creative tool has opened new possibilities for artists and enthusiasts alike. Educational institutions and creative communities increasingly require efficient platforms to organize digital artworks, track engagement metrics, and support interaction between artists and viewers. Manual management of artwork collections and artist portfolios can be time-consuming and prone to errors, making it necessary to develop automated systems that simplify these processes.
+
+The NeoGallery platform is designed as a full-stack web application that helps manage artwork collections, user profiles, and AI-powered creative tools in an organized and efficient manner. The system provides a centralized platform where administrators can moderate content, artists can upload and showcase their work including AI-generated art, and viewers can browse, like, comment, and follow their favorite creators. It also includes features such as AI image generation, portfolio management, social engagement tracking, and advanced search and filtering.
+
+The application is developed using modern web technologies including React.js for the frontend, Node.js for the backend, and MongoDB for database management, ensuring scalability, security, and efficient data handling. The platform also supports secure API communication using JWT authentication and real-time interaction tracking to enhance the overall user experience.
+
+The main objective of this project is to create a user-friendly and efficient system that simplifies the management of digital artworks and AI-generated content while improving social interaction between artists and viewers through features like comments, likes, and follow systems.
+
+                                                         
+
+
+   
+
+CHAPTER-2 
+
+ORGANIZATION PROFILE 
+
+Cognetz is an innovative research and development initiative focused on building advanced digital solutions with a strong emphasis on creative technology and modern web applications. Based in Thiruvananthapuram, Cognetz aims to address real-world challenges by developing scalable, efficient, and user-friendly applications tailored for today's digital creative landscape.
+
+The team behind Cognetz consists of skilled developers, system designers, and technology enthusiasts who bring together knowledge in web development, artificial intelligence, and data management. With a balanced approach to both design and implementation, Cognetz focuses on creating systems that are not only technically sound but also practical and engaging for users in real-world creative scenarios.
+
+At Cognetz, we emphasize innovation, structured development, and reliability. Our work spans across areas such as web-based application development, AI integration, digital art platforms, and user-centric design. This broad expertise allows us to build solutions that are optimized for performance, accessibility, and scalability.
+
+We also encourage continuous learning and collaboration by engaging with academic projects, peer developers, and evolving technologies. Through consistent development practices and research-oriented thinking, Cognetz contributes to building efficient and modern software systems that bridge the gap between traditional art and emerging AI technologies.
+
+Guided by the vision to "Create smart, creative, and scalable digital solutions," Cognetz is committed to delivering applications that simplify creative processes, enhance user experience, and ensure platform reliability. Whether it is developing AI-powered platforms like NeoGallery or other innovative systems, Cognetz strives to build technology that makes a meaningful impact in the digital creative world.
+
+
+
+
+CHAPTER-3    
+
+SYSTEM ANALYSIS   
+
+System analysis is an important phase in system development where the existing system is studied and the requirements for the new system are identified. It involves understanding the current problems, gathering user requirements, and designing a system that can effectively meet those needs. The main purpose of system analysis is to examine how the current system operates and determine the improvements required to develop a more efficient and reliable system.
+
+In the case of the NeoGallery platform, the system analysis focuses on identifying the need for a centralized digital platform that can manage artworks, user profiles, and social interactions efficiently. Traditional methods of managing digital art collections and artist portfolios often lead to difficulties in discovery, lack of proper organization, and limited engagement tools. These issues highlight the need for an automated web-based system that combines art management with social features.
+
+3.1 EXISTING SYSTEM    
+
+In the existing system, digital artwork sharing is mostly done through general-purpose social media platforms or basic portfolio websites. Artists usually share their work through direct uploads to platforms like Instagram, DeviantArt, or ArtStation, without dedicated tools for AI-generated art or comprehensive engagement analytics.
+
+Viewers find it difficult to discover new artists and track their favorite creators because artwork is distributed across multiple platforms. There is no unified system to manage both traditional artwork and AI-generated pieces, track engagement metrics, or facilitate direct interaction between artists and their audience. As a result, meaningful engagement between creators and art enthusiasts becomes fragmented and difficult to maintain.
+
+Limitations of existing system
+
+1.Lack of a centralized platform to manage both traditional and AI-generated artworks.
+
+2.Limited tools for AI art creation and integration.
+
+3.Poor engagement features for artist-viewer interaction.
+
+4.No comprehensive analytics for artists to track their reach.
+
+5.Artwork collections are scattered across multiple platforms.
+
+6.Difficult to discover new artists and trending content.
+
+3.2 PROPOSED SYSTEM    
+
+The proposed system, NeoGallery, is a web-based platform designed to simplify and improve digital art management and social engagement. It provides a centralized system where artists, viewers, and administrators can interact efficiently.
+
+In this system, artists can create profiles, upload and manage their artwork including AI-generated pieces, access an integrated AI Studio for creating new art, and track their engagement through detailed analytics. Viewers can browse artwork collections, filter by category and style, like and comment on pieces, and follow their favorite artists to stay updated with their latest work. Administrators can moderate content, manage user accounts, and maintain platform quality.
+
+The proposed system also provides comprehensive social features and creative tools. All artwork metadata, user profiles, and engagement data are stored in a centralized database, making it easier to discover content and interact with the creative community. The platform improves efficiency, enhances creative possibilities, and ensures better organization of digital art collections.
+
+Advantages and features of proposed system
+
+     1. Provides a centralized platform for managing all types of digital artworks.
+
+     2.Enables easy interaction between artists and viewers through comments and likes.
+
+     3.Supports AI-powered artwork generation through integrated AI Studio.
+
+     4.Allows artists to build and manage professional portfolios.
+
+     5.Helps in tracking engagement metrics and audience growth.
+
+     6.Reduces discovery friction with advanced filtering and search.
+
+     7.Provides secure user authentication and role-based access.
+
+     8.Makes content moderation easier for administrators.
+
+     9.Saves time and improves efficiency with automated features.
+
+     10.Keeps all creative assets organized in one system.
+
+3.3 FEASIBILITY ANALYSIS   
+
+The feasibility of the project is analyzed in this phase and business proposal is put forth with a very general plan for the project and some cost estimates. During system analysis the feasibility study of the proposed system is to be carried out. This is to ensure that the proposed system is not a burden to the company. For feasibility analysis, some understanding of the major requirements for the system is essential.    
+
+Three key considerations involved in the feasibility analysis are    
+
+TECHNICAL FEASIBILITY    
+
+OPERATIONAL FEASIBILITY    
+
+ECONOMICAL FEASIBILITY    
+
+  3.3.1 Technical Feasibility    
+
+Technical feasibility refers to the evaluation of whether the required technology, tools, and resources are available to develop and run the proposed system. The development of NeoGallery is technically feasible because it uses widely available and reliable web technologies. The system can be developed using React.js with Vite for the frontend to create a responsive and modern user interface with Tailwind CSS styling. The backend can be implemented using Node.js and Express.js, which efficiently handle server-side operations such as user authentication, artwork management, and data processing using RESTful APIs. MongoDB with Mongoose ODM can be used as the database to store user profiles, artwork metadata, and social connections securely.
+
+  3.3.2 Operational Feasibility    
+
+ All the required technologies are open-source and supported by many development tools and libraries. The hardware and software requirements for development and deployment are also easily available. Therefore, NeoGallery can be developed and implemented without major technical challenges, making it technically feasible.
+
+  3.3.3 Economical Feasibility    
+
+ Economic feasibility evaluates whether the proposed system is cost-effective and financially practical.
+
+The development of NeoGallery is economically feasible because it uses open-source technologies such as React.js, Node.js, Express.js, and MongoDB, which do not require expensive licenses. The system can be developed using existing computers and basic development tools, reducing additional costs. Maintenance and operational expenses are also low since the platform can run on standard web servers. By reducing manual curation effort, improving artist reach, and automating engagement tracking, the system helps save resources and improves efficiency. Therefore, the proposed NeoGallery system is economically feasible and affordable to implement.
+
+3.4 SYSTEM SPECIFICATION    
+
+  3.4.1 Software Specification    
+
+Operating system     :   Windows 10.    
+
+Coding Language     :   JavaScript.    
+
+Tool                          :   Visual Studio Code, Vite  
+
+Database    	             :   MongoDB  
+
+  3.4.2 Hardware Specification    
+
+
+
+ 	 System    	:    
+
+Intel i5 Processor
+
+  	 Hard Disk    	:    
+
+500 GB.
+
+  	 Monitor    	:    
+
+15'' LED
+
+ Input Devices   :    
+
+Keyboard, Mouse
+
+ Ram                 :
+
+4 GB  
+
+
+3.5 SOFTWARE REQUIREMENTS    
+
+The NeoGallery system requires several software tools and technologies for its development and operation. The system can run on operating systems such as Windows, Linux, or macOS. The frontend of the application is developed using React.js with Vite for fast development and hot module replacement, styled with Tailwind CSS for responsive design. The backend is developed using Node.js and Express.js to handle server-side operations and RESTful API endpoints. MongoDB with Mongoose ODM is used as the database to store and manage system data such as user profiles, artwork metadata, and social connections. A code editor like Visual Studio Code is used for development, and web browsers such as Google Chrome or Mozilla Firefox are required to run and test the application. These software requirements help in building and operating the NeoGallery system effectively.   
+
+3.5.1 CSS(Cascading Style Sheets):    
+
+Cascading Style Sheets (CSS) is a style sheet language used for specifying the presentation and styling of a document written in a markup language such as HTML or XML (including XML dialects such as SVG, MathML or XHTML).CSS is a cornerstone technology of the World Wide Web, alongside HTML and JavaScript.CSS is designed to enable the separation of content and presentation, including layout, colors, and fonts. This separation can improve content accessibility; provide more flexibility. In NeoGallery, CSS (via Tailwind CSS) is used extensively to create a modern, responsive, and visually appealing interface for browsing and showcasing artworks.
+
+3.5.2 HTML (Hyper Text Markup Language)        
+
+Hyper Text Markup Language (HTML) is the standard markup language for documents designed to be displayed in a web browser. It can be assisted by technologies such as Cascading Style Sheets (CSS) and scripting languages such as JavaScript.  Web browsers receive HTML documents from a web server or from local storage and render the documents  into  multimedia  web  pages.  HTML  describes  the  structure  of  a webpage semantically and originally included cues for the appearance of the document. In NeoGallery, HTML provides the structural foundation for the React components that render the artwork gallery interface.     
+
+3.5.3 Java Script (Programming Environment)    
+
+JavaScript is a high-level programming language used to create interactive and dynamic web pages. It is one of the core technologies of web development along with HTML and CSS. While HTML is used to create the structure of a webpage and CSS is used to design its appearance, JavaScript is used to add functionality and behavior to the website. JavaScript forms the foundation for both frontend (React.js) and backend (Node.js) development in NeoGallery, enabling full-stack JavaScript development.
+
+JavaScript allows developers to create dynamic content that can respond to user actions such as clicking buttons, filling forms, or moving the mouse. It is commonly used for tasks such as form validation, displaying messages, updating webpage content without reloading, creating animations, and handling events. These features help improve the user experience and make websites more interactive. In NeoGallery, JavaScript powers the interactive gallery features, real-time engagement actions, and AI art generation interface.
+
+The key features of javascript are -     
+
+1. Interpreted Language   
+
+An interpreted language is a type of programming language that is executed line by line by an interpreter without converting the entire program into machine code beforehand. This means the program runs directly without a separate compilation process. JavaScript engines like V8 (used by Node.js and Chrome) optimize this process with just-in-time compilation.
+
+2. Lightweight   
+
+JavaScript is considered a lightweight language because it has a simple syntax and can run quickly in web browsers without requiring heavy processing power. This helps web pages load faster and allows developers to create interactive features easily. React.js leverages this lightweight nature to provide fast, responsive user interfaces.
+
+   3. Object-Oriented   
+
+ JavaScript supports object-oriented programming, which helps developers structure and manage code more efficiently. By using objects, programmers can reuse code, organize large programs easily, and make applications easier to maintain and understand. The Mongoose ODM in NeoGallery uses object-oriented patterns to define database schemas and models.
+
+4. Event-Based Programming   
+
+ In JavaScript, event-based programming allows web pages to respond to user interactions. For example, when a user clicks a like button, JavaScript can update the like count, send an API request, and display feedback. This feature helps create interactive and dynamic web applications like NeoGallery's engagement features.
+
+3.5.4 MongoDB   
+
+MongoDB is a NoSQL database used to store and manage large amounts of data in web applications. Unlike traditional databases that store data in tables and rows, MongoDB stores data in documents using JSON-like format called BSON (Binary JSON). This makes it flexible and easy to work with different types of data. MongoDB's document model is ideal for NeoGallery as it can store complex artwork metadata, user profiles with nested arrays for followers and following, and engagement history efficiently.
+
+MongoDB is widely used in modern web development because it can handle large volumes of data and allows developers to store data without a fixed structure. It is commonly used with technologies like Node.js and Express.js to build full-stack applications. In NeoGallery, MongoDB stores user profiles, artwork details, comments, likes, and interaction history.
+
+3.5.5 Node.js   
+
+Node.js is a runtime environment that allows JavaScript to run on the server side. Normally, JavaScript runs in web browsers, but Node.js enables developers to use JavaScript to build backend applications and servers.
+
+Node.js is built on the Chrome V8 JavaScript engine, which makes it fast and efficient. It is widely used for developing web servers, APIs, and full-stack web applications. Node.js can handle multiple requests at the same time, which makes it suitable for real-time applications.
+
+In web applications like NeoGallery, Node.js is used to manage server-side operations such as handling user requests, processing artwork uploads, connecting with the database, and managing application logic through RESTful APIs. It helps in building scalable and high-performance web applications with efficient handling of concurrent connections.
+
+3.5.6 React   
+
+React is a JavaScript library used for building user interfaces, especially for web applications. It is mainly used to develop the frontend part of websites and applications. React helps developers create fast and interactive web pages by updating only the necessary parts of the page instead of reloading the entire page.
+
+React follows a component-based architecture, where the user interface is divided into small reusable components. Each component can manage its own data and functionality, making the development process easier and more organized. In NeoGallery, components are used for artwork cards, gallery grids, user profiles, AI studio interface, and admin dashboards.
+
+React also uses a Virtual DOM, which improves the performance of the application by updating only the changed elements in the webpage. Because of its speed, flexibility, and reusable components, React is widely used in modern web development to build dynamic single-page applications like NeoGallery.
+
+3.6 DATA FLOW DIAGRAM (DFD)    
+
+Data Flow Diagram (DFD) is an important tool used by system analyst. DFD provide an overview of what data a system would process, what transformation of data are done, what files are used and where the results flow. The graphical representation of the system makes it a good communication tool between the user and the analyst, Analysis model help us to understand the relationship between different components in the design. Analysis model shows the user clearly how a system will function. This is the first technical representation of the system.    
+
+The analysis modeling must achieve three primary objectives Data Flow Diagram (DFD) is an important tool used by system analyst. DFD provide an.    
+
+To establish a basis for creation of software design.    
+
+To describe what the user requires.    
+
+To define set of requirements that can be validated once the software us build.    
+
+A data flow diagram is a graphical technique tat depicts information flow and transforms that are applied as data move from input to output. The DFD is used to represent increasing information flow and functional details. A level 0 DFD also called fundamental system model represents the entire software elements as single bubble with input and output indicated by incoming and outgoing arrow respectively.    
+
+3.6.1 Data Flow Notations    
+
+Process symbol: A function is represented using a circle. This symbol is called a process or a bubble.    
+
+External Entity Symbol: The external entity is represented by a rectangle. The external entities are essentially those physical entities external to the software system which interact with the systems. In NeoGallery, external entities include Artists, Viewers, and Administrators.    
+
+
+Data Flow Symbol: A directed arc or an arrow is used as a data flow symbol.    
+
+
+Data Store Symbol: A data store represents a logical file. It is represented using parallel lines. In NeoGallery, data stores include User Database, Artwork Database, and Interaction Database.    
+
+
+Output Symbol: The output symbol is used when a hard copy is produced and the user of the copies cannot be clearly specified or there are several users of the output.      
+   
+
+A few guidelines to aid the derivation of a DFD:    
+
+The level 0 DFD should depict the software/system as a single bubble.    
+
+Primary input and output should be noted.    
+
+Refinement should begin by isolating candidate processes, data objects and the stores to be represented in the next level.    
+
+All arrows and bubbles should be labelled with a meaningful name.    
+
+Information flow continuity must be maintained from level to level and.    
+
+One bubble at a time should be refined.    
+
+The level 0 DFD is expanded to level 1 DFD. The process represented in the level 1 DFD can be further refined to level 2 DFD. Information flow continuity is maintained between levels. The refinement continues until each bubble performs a simple function. That is, until the process represented by the bubble performs a function that would be easily implemented as a program.    
+
+The DFD serves two purposes:    
+
+To provide an indication of how data is transformed as they move through the system, and to depict the functions (and sub functions) that transforms the data flow. DFD provide additional information that is used during the analysis of the information domain and serves as a basis for the modelling of functions.    
+
+                                                      CONTEXT LEVEL DFD (Level 0)
+
+
+
+
+                                             Figure 3.6.1.1 Context Flow Diagram                                                 
+
+
+
+
+                                                  LEVEL 1 DFD - SYSTEM ADMIN (ARTWORK MODERATION)
+
+
+                                              Figure3.6.1.2 Data Flow Diagram for System Admin   
+
+
+
+
+                                                LEVEL 1 DFD - ARTIST (ARTWORK MANAGEMENT)
+
+
+Figure 3.6.1.3 Data Flow Diagram for Artist   
+    
+
+
+LEVEL 1 DFD - VIEWER (ARTWORK DISCOVERY)
+
+
+Figure 3.6.1.4 Data Flow Diagram for Viewer   
+
+
+
+
+  3.7  STRUCTURE CHART    
+
+Structure chart represents hierarchical structure of modules. It breaks down the entire system into lowest functional modules, describe functions and sub-functions of each module of a system to a greater detail. It includes analysis of input-to-output transformations and analysis of transaction. Structure charts are developed prior to the writing of program code. They identify the data passes existing between individual modules that interact with one another.    
+
+The basic building blocks of structure chart are:    
+
+A rectangle box represents a module (level). It is notated with the same name of the module.    
+
+An arrow connecting two modules implies that during program execution, control is passed from one module to another in the direction of the connecting arrow.    
+
+Data flow arrows are small arrows appearing along the side module invocation arrows. It is associated with the corresponding data same.    
+
+A structure chart (SC) in software engineering and organizational theory is a chart which shows the breakdown of a system to its lowest manageable levels. They are used in structured programming to arrange program modules into a tree. Each module is represented by a box, which contains the module's name. The tree structure visualizes the relationships between modules. A structure chart is also used to diagram associated elements that comprise a run stream or thread. Programmers use a structure chart to build a program in a manner similar to how an architect uses a blueprint to build a house. In the design stage, the chart is drawn and used as a way for the client and the various software designers to communicate. During the actual building of the program (implementation), the chart is continually referred to as "the master-plan".    
+
+
+
+                                                                   Figure 3.7.1: Structure Chart    
+
+
+3.8 MENU TREE    
+
+Menu tree is also helpful for representing the simplified version of the system. Which is in the form of a tree structure. Here firstly the entire system taken as the main part, and them each module coming in that system can be represented as the branches and their functions of each module can be represented as same as leaf in the tree. So, menu tree is the hierarchical representation of entire system, so it is very helpful for identifying the system easily.    
+
+   
+
+
+Symbols used in  Menu Tree:     
+
+
+                                                                               A Rectangle represents Menus    
+
+
+ Rectangle      
+ 
+   	   	  
+
+
+                                                 A Line represents the connection   
+
+                     Line  
+
+
+
+
+Figure 3.8.1: Menu Tree    
+
+3.9 SYSTEM FLOW CHART    
+
+A flowchart is a type of diagram that represents a workflow or process. A flowchart can also be defined as a diagrammatic representation of an algorithm, a step-by-step approach to solving a task.    
+
+The flowchart shows the steps as boxes of various kinds, and their order by connecting the boxes with arrows. This diagrammatic representation illustrates a solution model to a given problem. Flowcharts are used in analyzing, designing, documenting or managing a process or program in various fields.    
+
+Flowcharts are used in designing and documenting simple processes or programs. Like other types of diagrams, they help visualize what is going on and thereby help understand a process, and perhaps also find less-obvious features within the process, like flaws and bottlenecks. There are different types of flowcharts: each type has its own set of boxes and notations. The two most common types of boxes in a flowchart are:    
+
+A processing step, usually called activity, and denoted as a rectangular box.    
+
+A decision, usually denoted as a diamond.    
+
+             A flowchart is described as "cross-functional" when the chart is divided into different vertical or horizontal parts, to describe the control of different organizational units. A symbol appearing in a particular part is within the control of that organizational unit. A cross-functional flowchart allows the author to correctly locate the responsibility for performing an action or making a decision, and to show the responsibility of each organizational unit for different parts of a single process.    
+
+
+Symbols used in the Flowchart     
+
+                       :  Start or Stop      
+
+Rounded rectangle     
+
+                             : Processing 
+
+     
+
+                            : Input or Output 
+
+      
+
+Rectangle   
+
+
+ Parallelogram    
+
+
+
+                                   : Condition 
+
+   
+
+Diamond
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+                                                       : Connector      
+
+ Circle 
+
+     
+
+  
+
+	      	  
+
+   
+                                                         :Direction(Logical flow)     
+
+    Flow Line                                                                  
+
+
+
+
+                                             Figure 3.9.1: Flow Chart for System Admin  
+
+
+
+
+                                             Figure 3.9.2: Flow Chart for Artist  
+
+
+                                             Figure 3.9.3: Flow Chart for Viewer      
+
+
+CHAPTER-4 
+
+SYSTEM DESIGN 
+
+System design refers to the process of planning and defining the architecture, components, modules, and data flow of a system before development. It helps in organizing how different parts of the system will work together to achieve the desired functionality.  
+
+In the NeoGallery system, the design includes the structure of the frontend, backend, database, and user interactions. The frontend is responsible for the user interface where artists, viewers, and administrators interact with the system. The backend manages the application logic, processes RESTful API requests, and connects the frontend with the database. The database stores important information such as user profiles, artwork metadata, and engagement records.  
+
+Architectural Overview   
+
+The system is designed using a client-server architecture with multiple user roles and core system components:  
+
+o Administrator (A): Manages the entire platform, including user accounts, artwork moderation, and overall system operations.  
+
+o Artist (AR): Creates and uploads artworks, manages portfolio, interacts with viewers through comments and engagement tools.  
+
+o Viewer (V): Browses artworks, likes and comments on pieces, follows artists, and tracks interaction history.  
+
+MODULES:    
+
+
+System Admin    
+
+
+Artist    
+
+
+Viewer    
+
+
+4.1 MODULES DESCRIPTION    
+
+The NeoGallery system is mainly divided into three core modules: Admin Module, Artist Module, and Viewer Module. Each module performs specific functions to ensure the smooth operation of the platform.  
+
+1. Admin Module
+
+The Admin Module has control over platform moderation and user management. The administrator manages all users, moderates artwork content, monitors platform activities, and maintains system security. This module includes functionalities such as user account management, artwork approval, comment moderation, and analytics dashboards.
+
+2. Artist Module
+
+The Artist Module allows artists to create and manage their creative presence on the platform. Artists can create and update profiles, upload and manage artworks (including AI-generated pieces), access the AI Studio for creating new art, view engagement analytics, and interact with their audience through comments and responses.
+
+3. Viewer Module
+
+The Viewer Module enables viewers to explore and engage with digital art. Viewers can browse artwork galleries, filter by category and style, like and comment on artworks, follow their favorite artists, and track their interaction history. This module provides an immersive discovery experience for art enthusiasts.
+
+ These three modules work together to create an efficient and well-organized platform for managing digital artworks, AI-generated content, and social engagement between creators and viewers.    
+
+4.2 INPUT DESIGN        
+
+The input design is the link between the information system and the user. It comprises the developing specification and procedures for data preparation and those steps are necessary to put transaction data in to a usable form for processing can be achieved by inspecting the computer to read data from a written or printed document or it can occur by having people keying the data directly into the system. The design of input focuses on controlling the amount of input required, controlling the errors, avoiding delay, avoiding extra steps and keeping the process simple. The input is designed in such a way so that it provides security and ease of use with retaining the privacy. 
+
+Input Design considered the following things:    
+
+What data should be given as input?    
+
+How the data should be arranged or coded?    
+
+The dialog to guide the operating personnel in providing input.    
+
+Methods for preparing input validations and steps to follow when error occur.    
+
+4.2.1 Input Objectives    
+
+Input Design is the process of converting a user-oriented description of the input into a computerbased system. This design is important to avoid errors in the data input process and show the correct direction to the management for getting correct information from the computerized system.  
+
+It is achieved by creating user-friendly forms for data entry to handle artwork metadata, user profiles, and engagement actions. The goal of designing input is to make data entry easier and to be free from errors. The data entry forms are designed in such a way that all the data manipulation can be performed. They also provide viewing facilities for uploaded content.    
+
+When the data is entered it will check for its validity. Data can be entered with the help of forms. Appropriate messages are provided as when needed so that the user will not be in maze of instant. Thus the objective of input design is to create an input layout that is easy to follow.The system also incorporates real-time validation checks to ensure data integrity and consistency throughout the input process.    
+
+4.3 OUTPUT DESIGN    
+
+A quality output is one, which meets the requirements of the end user and presents the information clearly. In any system results of processing are communicated to the users and to other system through outputs. In output design it is determined how the information is to be displaced for immediate need and also the hard copy output. It is the most important and direct source information to the user. Efficient and intelligent output design improves the system's relationship to help user decision-making.    
+
+Designing computer output should proceed in an organized, well thought out manner; the right output must be developed while ensuring that each output element is designed so that people will find the system can use easily and effectively. When analysis design computer output, they should Identify the specific output that is needed to meet the requirements.    
+
+Select methods for presenting information.    
+
+Create document, report, or other formats that contain information produced by the system.    
+
+4.3.1 Output Objectives    
+
+The output form of an information system should accomplish one or more of the following objectives.    
+
+Convey information about past activities, current status or projections of the    
+
+Future.    
+
+Signal important events, opportunities, problems, or warnings.    
+
+Trigger an action.    
+
+Confirm an action.    
+
+4.4 DATABASE DESIGN:    
+
+Databases are the storehouses of data used in the software systems. The data is stored in tables inside the database. Several tables are created for the manipulation of the data for the system. Two essential settings for a database are - the field that is unique for all the record occurrences. -the field used to set relation between tables. Normalization is a technique to avoid redundancy in the tables.    
+
+4.4.1 Normalization    
+
+Normalization is a process of decomposing the attributes in an application, which results in a set of tables with very simple structure. The purpose of normalization is to make tables as simple as possible. Normalization is carried out in this system for the following reasons.    
+
+To structure the data so that there is no repetition of data, this helps in saving space.    
+
+To permit simple retrieval of data in response to query and report request.    
+
+To simplify the maintenance of the data through updates, insertions and deletions.    
+
+To reduce the need to restructure or recognize data which new application requirements arise.    
+
+Primary key is assigned for this purpose. The primary key fields in almost all the tables help to ease the search and improve efficiency. The proposed system is using the second normal form as it is found most suitable. In second normal form each row must contain associated fields that describe an attribute of the entry that the table describes.    
+
+Here are the most commonly used normal forms:    
+
+First normal form(1NF)    
+
+Second normal form(2NF)    
+
+Third normal form(3NF)    
+
+4.4.1.1 First Normal Form (1NF)    
+
+As per the rule of first normal form, an attribute of a table cannot hold multiple values. It should hold only atomic values.    
+
+4.4.1.2 Second Normal Form (2NF)    
+
+A table is said to be in 2NF if both the following conditions hold:    
+
+Table is in 1NF (First normal form).    
+
+No non-prime attribute is dependent on proper subset of any candidate key of table.    
+
+An attribute that is not part of any candidate key is known as non-prime attribute.    
+
+ 4.4.1.3 Third Normal Form (3NF)    
+
+A table design is said to be in 3NF if both the following conditions hold:    
+
+Table must be in 2NF    
+
+Transitive functional dependency of non-prime attribute or any super key should be removed.    
+
+An attribute that is not part of any candidate key is known as non-prime attribute.    
+
+In other words, 3NF can be explained like this: A table is in 3NF if it is in 2NF and for each functional dependency X->Y at least one of the following conditions hold:    
+
+X is a super key of table    
+
+Y is a prime attribute of table    
+
+An attribute that is part of one of the candidate key is known as prime attribute.    
+
+Tables in this project uses second normal form.    
+
+
+
+
+
+
+
+     4.5 TABLES DESIGN    
+
+     The database tables used in this project are given below:    
+
+Table 1
+
+Name: users    
+Description: centralized user repository for all platform users including artists, viewers, and administrators.    
+
+Serial No    
+
+Name    
+
+Data Type    
+
+Constraints    
+
+Description    
+
+1    
+
+user_id  
+
+ObjectId  
+
+Primary key,  
+Auto Increment  
+
+Unique identifier for the user  
+
+2    
+
+username  
+
+String  
+
+Not null, Unique  
+
+Display name for the user  
+
+3    
+
+email  
+
+String  
+
+Unique, Not null    
+
+Login identifier  
+
+4    
+
+password  
+
+String  
+
+Not null    
+
+Hashed credentials (bcrypt)  
+
+5    
+
+role  
+
+String  
+
+Not null, Enum  
+
+'viewer', 'artist', 'admin'  
+
+6    
+
+profile  
+
+Object  
+
+Embedded document  
+
+firstName, lastName, bio, avatar, socialLinks  
+
+7    
+
+followers  
+
+Array  
+
+References to User  
+
+Users following this user  
+
+8    
+
+following  
+
+Array  
+
+References to User  
+
+Users this user follows  
+
+9    
+
+favorites  
+
+Array  
+
+References to Artwork  
+
+Artworks liked by user  
+
+10    
+
+isActive  
+
+Boolean  
+
+Default true  
+
+Account status  
+
+11    
+
+createdAt  
+
+Date  
+
+Default NOW()  
+
+Account creation timestamp  
+
+
+Table 2   
+
+Name: artworks  
+Description: stores artwork metadata including AI-generated and artist-uploaded pieces.    
+
+Serial No 
+ Name    
+Data Type    
+Constraints    
+Description    
+
+1    
+
+artwork_id  
+
+ObjectId  
+
+Primary key, Auto increment  
+
+Unique artwork identifier  
+
+2    
+
+title  
+
+String  
+
+Not Null  
+
+Title of the artwork  
+
+3    
+
+description  
+
+Text  
+
+Not Null  
+
+Detailed description of the artwork  
+
+4    
+
+imageUrl  
+
+String  
+
+Not Null  
+
+URL to the artwork image  
+
+5    
+
+category  
+
+String  
+
+Enum  
+
+'digital-art', 'photography', 'painting', 'ai-generated', 'mixed-media', 'other'  
+
+6    
+
+artist_id  
+
+ObjectId  
+
+Foreign key, References users  
+
+Creator of the artwork  
+
+7    
+
+isAIGenerated  
+
+Boolean  
+
+Default false  
+
+Whether artwork is AI-generated  
+
+8    
+
+aiPrompt  
+
+String  
+
+For AI-generated art  
+
+Text prompt used for generation  
+
+9    
+
+aiModel  
+
+String  
+
+AI model used for generation  
+
+10    
+
+tags  
+
+Array  
+
+Searchable tags for the artwork  
+
+11    
+
+likes  
+
+Array  
+
+Embedded with user reference and timestamp  
+
+Users who liked this artwork  
+
+12    
+
+comments  
+
+Array  
+
+Embedded with user, text, timestamp  
+
+Viewer comments  
+
+13    
+
+views  
+
+Number  
+
+Default 0  
+
+View counter  
+
+14    
+
+isApproved  
+
+Boolean  
+
+Default false  
+
+Moderation status  
+
+15    
+
+isFeatured  
+
+Boolean  
+
+Default false  
+
+Featured artwork status  
+
+16    
+
+createdAt  
+
+Date  
+
+Default NOW()  
+
+Upload timestamp  
+
+
+Table 3    
+Name: interactions    
+Description: tracks user engagement history for analytics and recommendations.    
+
+Serial No    
+Name    
+Data Type    
+Constraints    
+Description    
+
+1    
+
+interaction_id  
+
+ObjectId  
+
+Primary key, Auto increment  
+
+Unique interaction identifier  
+
+2    
+
+user_id  
+
+ObjectId  
+
+Foreign key, References users  
+
+User performing action  
+
+3    
+
+artwork_id  
+
+ObjectId  
+
+Foreign key, References artworks  
+
+Artwork being interacted with  
+
+4    
+
+action_type  
+
+String  
+
+Enum  
+
+'view', 'like', 'comment', 'share', 'follow'  
+
+5    
+
+timestamp  
+
+Date  
+
+Default NOW()  
+
+When interaction occurred  
+
+6    
+
+metadata  
+
+Object  
+
+Additional context  
+
+Duration, source, etc.  
+
+
+Table 4   
+Name: comments    
+Description: stores artwork comments with visibility control.    
+
+Serial No 
+ Name    
+Data Type    
+Constraints    
+Description    
+
+1    
+
+comment_id  
+
+ObjectId  
+
+Primary key, Auto increment  
+
+Unique comment identifier  
+
+2    
+
+artwork_id  
+
+ObjectId  
+
+Foreign key, References artworks  
+
+Artwork being commented on  
+
+3    
+
+user_id  
+
+ObjectId  
+
+Foreign key, References users  
+
+Comment author  
+
+4    
+
+text  
+
+String  
+
+Not null, Max 1000 chars  
+
+Comment content  
+
+5    
+
+isVisible  
+
+Boolean  
+
+Default true  
+
+Moderation status  
+
+6    
+
+createdAt  
+
+Date  
+
+Default NOW()  
+
+Comment timestamp  
+
+
+CHAPTER-5
+
+SYSTEM CODING
+
+5.1 Program list
+
+
+
+PROGRAM NAME    
+DESCRIPTION    
+App.jsx  
+Main React application with routing configuration    
+
+index.html  
+Frontend entry point with Vite configuration    
+
+server.js  
+Backend Express server setup    
+
+User.js  
+User database model with authentication    
+
+Artwork.js  
+Artwork database model with engagement features    
+
+5.2 SOURCE CODE    
+
+index.html- Frontend Entry Point    
+
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeoGallery - AI Art Gallery Platform</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <style>
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 4rem;
+      align-items: center;
+      padding: clamp(8rem, 15vh, 12rem) 0;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .hero-content {
+      padding-left: clamp(2rem, 5vw, 4rem);
+    }
+    
+    .hero-content h1 {
+      font-size: clamp(3.5rem, 8vw, 6rem);
+      margin-bottom: 1.5rem;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 900;
+    }
+    
+    .hero-content p {
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      color: var(--text-muted);
+      margin-bottom: 3rem;
+      max-width: 650px;
+      line-height: 1.6;
+    }
+    
+    .hero-buttons {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    
+    .hero-image {
+      border-radius: var(--radius-2xl);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 400px;
+      animation: float 6s ease-in-out infinite;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      position: relative;
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+    
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.8;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    .dual-journey {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-top: 4rem;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .journey-card {
+      padding: 3.5rem;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-2xl);
+      backdrop-filter: blur(12px);
+    }
+    
+    .journey-card:hover {
+      transform: translateY(12px);
+      border-color: var(--primary);
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
+    }
+    
+    .journey-card h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    
+    .journey-card ul {
+      list-style: none;
+      margin-top: 2rem;
+    }
+    
+    .journey-card li {
+      padding: 0.75rem 0;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: var(--text-muted);
+    }
+    
+    .journey-card li:before {
+      content: "✦";
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+    
+    .feature-card {
+      padding: 2.5rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-glow-green);
+    }
+    
+    .feature-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding: 4rem 0; }
+      .hero-image { display: none; }
+      .hero-buttons { justify-content: center; flex-direction: column; }
+      .dual-journey, .features { grid-template-columns: 1fr; }
+      .hero-content h1 { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
+
+                               CHAPTER - 6  
+SYSTEM TESTING  
+
+System testing is a critical aspect of Software Quality Assurance and represents the   ultimate review of specification, design and coding. Testing is a process of executing a program with the intent of finding an error. A good test is one that has a probability of finding undiscovered error. The purpose of testing is to identify and correct bugs in the developed system. Nothing is complete without testing. Testing is the vital to the success of the system.    
+
+Testing is the process of running a system with the intention of finding errors. Testing enhances the integrity of a system by detecting deviations in design and errors in the system. Testing aims at detecting error-prone areas. This helps in the prevention of errors in a system. Testing also adds value to the product by conforming to the user requirements.    
+
+The main purpose of testing is to detect errors and error-prone areas in a system. Testing must be thorough and well-planned. A partially tested system is as bad as an untested system. And the price of an untested and under-tested system is high.    
+
+The implementation is the final and important phase. It involves user-training, system testing in order to ensure successful running of the proposed system. The user tests the system and changes are made according to their needs. The testing involves the testing of the developed system using various kinds of data. While testing, errors are noted and correctness is the mode.    
+
+The testing steps performed are given below:    
+
+Unit testing.    
+
+Integration testing.    
+
+Acceptance testing.    
+
+6.1 UNIT TESTING    
+
+Unit testing focuses efforts on the smallest unit of software design. This is known as module testing. The modules are tested separately. The test is carried out during programming stage itself. In NeoGallery, unit testing covers individual React components, API endpoints, database models, and authentication functions.
+
+In this step, each module is found to be working satisfactory as regards to the expected output from the module.    
+
+6.2 INTEGRATION TESTING    
+
+Data can be lost across an interface. One module can have an adverse effect on another, sub functions, when combined, may not be linked in desired manner in major functions. Integration testing is a systematic approach for constructing the program structure, while at the same time conducting test to uncover errors associated within the interface. The objective is to take unit tested modules and builds program structure. All the modules are combined and tested as a whole. In NeoGallery, integration testing verifies that frontend components correctly communicate with backend APIs and that user actions properly update the database.
+
+6.3 ACCEPTANCE TESTING    
+
+User acceptance of a system is the key factor for the success of any system. The system under consideration is tested for the user acceptance by constantly keeping in touch with the prospective system users at the time of developing and making changes whenever required. The acceptance testing for NeoGallery involves evaluating the platform with artists, viewers, and administrators to ensure the system meets their creative, discovery, and management needs respectively.      
+
+
+                                                        CHAPTER-7   
+
+SYSTEM IMPLEMENTATION    
+
+Implementation is the process of bringing developed system into operational use and turning it over to the user. Implementation is the stage of the project where the theoretical design is turned into working system. In this stage the installation of the package in the real environment, to the satisfaction of the intended user and the operation of the system. Implementation includes all those activities that takes place to convert from old system to new one. Implementation is the phase, in which one has to be cautious, because the efforts undertaken during the project will be fruitful only if the software is properly implemented according to the plan made. The implementation phase is less creative than system design. The system implementation was carried out using five main aspects:    
+
+Transition planning    
+
+Training    
+
+Security    
+
+Protection    
+
+Quality control    
+
+The complexity of implementing product software differs on several issues. Examples are: the number of end users that will use the product software, the effects that the implementation has on changes of tasks and responsibilities for the end user, the culture and the integrity of the organization where the software is going to be used and the budget available for acquiring product software.    
+
+In general, differences are identified on a scale of size (bigger, smaller, more, less). An example of the "smaller" product software is the implementation of an office package. However there could be a lot of end users in an organization, the impact on the tasks and responsibilities of the end users will not be too intense, as the daily workflow of the end user is not changing significantly. The implementation of NeoGallery as a creative platform involves similar considerations with focus on ease of use for artists and seamless discovery for viewers.
+
+7.1 IMPLEMENTATION PLANNING    
+
+Implementation of a system involves people from different departments and system analyst are confronted with the practical problems of controlling the activities of people outside their own data processing departments prior to this point in the project system, system analyst has interviewed department staffs with the permission of their respective managers. The implementation coordination committee should be responsible for a successful implementation. There should be at least one representative of each department affected by the changes and other members should be opted for discussion of specific topics.    
+
+7.2 TRAINING    
+
+Training section must aim to train user the specific knowledge required use the software. The training will be more successful if conducted by the supervisor with the system analyst is attendance to sort out any queries, new methods gain acceptable more quickly in this way. For NeoGallery, user training involves documenting the platform features, creating tutorial videos for AI Studio usage, and providing guidelines for artists on portfolio management and engagement strategies.    
+
+
+
+CHAPTER-8   
+
+SYSTEM MAINTENANCE    
+
+Software maintenance is widely accepted part of SDLC now a days. It stands for all the modifications and updations done after the delivery of software product. There are number of reasons, why modifications are required, some of them are briefly mentioned below:    
+
+Market Conditions - Policies, which changes over the time, such as new AI models, platform trends, and emerging art styles may trigger need for modification.    
+
+Client Requirements - Over the time, users may ask for new features or functions in the software such as additional AI models, new social features, or enhanced analytics.    
+
+Host Modifications - If any of the hardware and/or platform (such as operating system) of the target host changes, software changes are needed to keep adaptability.    
+
+Organization Changes - If there is any business level change at client end, such as scaling requirements, new monetization models, or expansion to new markets, need to modify in the original software may arise.   
+
+
+8.1 TYPES OF MAINTENANCE      
+
+In a software lifetime, type of maintenance may vary based on its nature. It may be just a routine maintenance tasks as some bug discovered by some user or it may be a large event in itself based on maintenance size or nature. Following are some types of maintenance based on their characteristics:    
+
+8.1.1 Corrective Maintenance    
+
+Corrective maintenance of a system becomes necessary to rectify the bugs while the system is in use. This includes fixing API errors, resolving database connection issues, and correcting authentication failures.
+
+8.1.2 Adaptive Maintenance    
+
+A system might need maintenance when the customers need the product to run on new platforms, on new operating systems, or when they need the product to be interfaced with new hardware and software. For NeoGallery, this might involve supporting new AI models, integrating with new social platforms, or adapting to browser updates.
+
+8.1.3 Perfective Maintenance    
+
+A system needs maintenance to support the new features that users want it to support, to change different functionalities of the system according of customer demands, or to enhance the performance of the system. This includes adding new AI generation options, improving search algorithms, and enhancing the mobile experience.     	   
+
+
+
+
+CHAPTER - 9      
+
+CONCLUSION  
+
+ The NeoGallery system is a comprehensive web-based platform designed to efficiently manage digital artworks, AI-generated content, and social interactions in a centralized environment. By integrating the functions of Admin, Artist, and Viewer modules, the platform streamlines art management, engagement tracking, and creative exploration.
+
+The system eliminates the inefficiencies and limitations associated with fragmented art sharing across multiple platforms, providing a secure, organized, and user-friendly interface. Administrators can effectively moderate content and manage users, artists can build portfolios and access AI creative tools, and viewers can easily discover art, engage with creators, and track their favorite pieces.
+
+Developed using React.js, Node.js, and MongoDB, NeoGallery ensures scalability, fast performance, and secure data handling. Overall, the system enhances creative expression, simplifies art discovery, and creates an engaged community of digital artists and art enthusiasts, making it a valuable platform for modern digital art ecosystems.   
+
+
+
+
+
+CHAPTER-10 
+
+FUTURE ENHANCEMENT 
+
+The NeoGallery system provides a strong foundation for managing digital artworks and AI-generated content, but it can be further improved with several future enhancements:
+
+Mobile Application Support - Developing a mobile app version for Android and iOS to provide users with easy access on-the-go for browsing and creating art.
+
+Real-Time Notifications - Implementing push notifications and email alerts for new followers, comments, likes, and AI generation completions.
+
+Advanced Analytics - Adding dashboards with detailed analytics for artists to track their audience growth, engagement patterns, and trending content performance.
+
+Integration with External Tools - Allowing integration with social media platforms, NFT marketplaces, and additional AI art generation services for seamless operations.
+
+Enhanced Security - Introducing multi-factor authentication, data encryption, and regular security audits to protect sensitive user information and artwork copyright.
+
+AI Model Expansion - Adding support for more AI art generation models including Stable Diffusion, Midjourney API integration, and custom model training.
+
+Virtual Gallery Features - Implementing 3D virtual gallery spaces where users can walk through and experience artworks in an immersive environment.
+
+Auction and Sales System - Enabling artists to auction their works, set prices, and process transactions directly through the platform.
+
+Community Features - Adding artist groups, art challenges, collaboration tools, and discussion forums to foster community engagement.
+
+Scalability and Performance - Optimizing the system to efficiently handle growing user bases and large artwork collections with improved caching and CDN integration.These enhancements can make NeoGallery more versatile, feature-rich, and capable of supporting a larger creative community with improved efficiency and engagement.
+
+
+
+CHAPTER-11   
+
+APPENDIX A: GANTT CHART    
+
+Gantt chart shows the time relationship between 'events' of the production program has been regarded as revolutionary in management. Gantt chart recognizes the total program goals and it should be regarded as a series of inter-related supporting plan (or events), that people can comprehend and follow. Gantt charts can be used to show current schedule status using percent complete shadings and a vertical "TODAY" line. Following figure shows the project schedule Gantt chart of the project.  
+
+
+
+      	
+                                  APPENDIX B: MEETING MINUTES    
+
+B.1 Meeting Minute - 1
+
+
+
+        Date                       : 05-01-2026    
+        Time                      : 10:00 AM - 12:30 PM
+         Location                 : SNCT       
+        Present                  : Devu S, Laya Nandana L   
+
+On this day, we gathered all the required data for the development of our system and selected our college as the base for project work. Prof. Salini S Nair, our project guide, gave us valuable insights and suggestions for the successful development of the project. Based on these inputs, we finalized the major modules of the system including the artwork management, user authentication, and social engagement features. We also began requirement gathering on this day.    
+
+
+
+B.2 Meeting Minute - 2
+
+
+
+Date                     : 15-01-2026   
+       Time                    : 10:00 AM - 12:30 PM    
+         Location             : SNCT    
+             Present                : Devu S, Laya Nandana L    
+
+On this day, we resumed work at our college and began the system design. With guidance from our project guide, we designed the database schemas required for secure storage and retrieval of user profiles, artwork metadata, and engagement data. We also developed the component architecture and API structure by referencing modern web application best practices and similar creative platforms.    
+
+B.3 Meeting Minute - 3
+
+
+          Date        	: 11-02-2026    
+           Time                  : 10:00 AM - 12:30 PM    
+              Location           : SNCT    
+              Present            : Devu S, Laya Nandana L  
+
+Coding of the system began on this day with guidance and suggestions from Prof. Salini S Nair and other faculty members. The coding was completed module-wise, with frontend development using React.js and backend development using Node.js and Express.js. Each team member was responsible for specific functional components of the system including artwork upload, AI studio integration, and social features. Although the development phase was complex, collaboration and support helped in progressing efficiently.    
+
+
+B.4 Meeting Minute - 4   
+
+
+           Date                   : 21-02-2026  
+           Time                  : 10:00 AM - 12:30 PM    
+              Location           : SNCT    
+             Present              : Devu S, Laya Nandana L  
+
+System testing was initiated on this day. Each module was tested individually and verified for proper functionality. Once testing was completed, modules were integrated and tested as a whole. Maintenance and debugging activities were also performed including testing the AI generation features, artwork browsing, and social engagement workflows. Final verification was done to ensure the project worked successfully as intended.       
+
+
+
+
+
+
+
+APPENDIX C: SCREEN LAYOUTS AND REPORTS    
+
+
+                                                       FigureC.1: Home Page     
+
+
+   
+                                                                           Figure C.2: Login/Register Page    
+
+
+                                                      Figure C.3: Gallery Page    
+
+
+
+Figure C.4: AI Studio Page  
+
+
+Figure C.5: Artist Dashboard  
+
+
+Figure C.6: Admin Dashboard  
+
+
+APPENDIX D: TEST CASES    
+
+
+Table D.1: TEST CASES FOR AUTHENTICATION
+     
+
+Test ID    
+
+Test    
+Description  
+Test    
+Procedure  
+Test Data    
+Expected    
+Result    
+Actual    
+Result    
+TC001    
+User    
+Registration  
+To test whether the registration details of user are valid    
+Enter user details    
+John    
+john@gmail.com    
+**********    
+**********  
+Valid registration    
+Successfully registered    
+TC002    
+Artist    
+Login    
+To test whether the username, password of artist are valid    
+Enter username and password    
+Devu S    
+devu123@gmail.com    
+********  
+Password matching    
+Valid login    
+correct password    
+Valid login    
+TC003    
+Viewer    
+Login  
+To test whether the username, password of viewer are valid    
+Enter username and password    
+Laya    
+Laya22@gmail.com    
+**********  
+Password matching    
+Valid login    
+correct password    
+Valid login    
+
+
+Table D.2: TEST CASES FOR ARTWORK MANAGEMENT
+     
+
+Test ID    
+
+Test    
+Description  
+Test    
+Procedure  
+Test Data    
+Expected    
+Result    
+Actual    
+Result    
+TC004    
+Artist    
+Upload Artwork  
+To test whether artwork upload is successful    
+Upload artwork with details    
+Sunset View    
+AI-generated    
+Valid upload    
+Successfully uploaded    
+TC005    
+Viewer    
+Like Artwork  
+To test like functionality    
+Click like button    
+Artwork ID: 123    
+Like count increases    
+Like recorded    
+TC006    
+Admin    
+Moderate Artwork  
+To test artwork approval    
+Approve pending artwork    
+Artwork ID: 456    
+Artwork visible to all    
+Approved successfully    
+
+
+CHAPTER-12    
+
+BIBLIOGRAPHY    
+
+Journals
+    
+Q. Huang and H. Li, "An efficient public-key searchable encryption scheme secure against 
+inside keyword guessing attacks," Inf. Sci., vol. 403, pp. 1-14, 2017.    
+D. He, S. Zeadally, and L. Wu, "Certificateless public auditing scheme for cloud-assisted 
+wireless body area networks," IEEE Syst. J., vol. 12, no. 1, pp. 64-73, Mar. 2018.    
+D. He, N. Kumar, M. K. Khan, L. Wang, and S. Jian, "Efficient privacy-aware authentication scheme for mobile cloud computing services," IEEE Syst. J., vol. 12, no. 2, pp.    
+1621-1631, Jun. 2018.    
+
+Texts    
+    
+Bloch, J.  Effective Java (3rd ed.). Addison-Wesley Professional (2017).     
+Duckett, J. HTML and CSS: Design and Build Websites. Wiley. (2011).     
+Basham, B., Sierra, K., & Bates, B. (2008). Head First Servlets and JSP (2nd ed.).    
+O'Reilly Media(2008).    
+Holzner, S.  JDBC, Servlets, and JSP: Black Book. Dreamtech Press(2001).    
+Facebook React Documentation (2024). Available at: https://react.dev.    
+Node.js Documentation (2024). Available at: https://nodejs.org/.    
+MongoDB Documentation (2024). Available at: https://www.mongodb.com/docs/.    
+     
+Websites   
+https://doi.org/10.1109/TC.2012.257               
+https://doi.org/10.1016/j.ins.2017.03.037                       https://doi.org/10.1016/j.ins.2015.05.028    
+https://doi.org/10.1109/TDSC.2018.28577
+https://react.dev
+https://nodejs.org/docs
+https://www.mongodb.com/docs
